@@ -35,7 +35,9 @@ These findings are incompatible with the simple regurgitation hypothesis and sug
 
 ## 2. Methods
 
-> ⛔ **CORRECTION, 2026-11-23 (this version replaces §2.1–2.4 of the version deposited 2026-02-11).** The original Methods described a single "twenty-prompt" four-phase sequence, quoted two system prompts, and listed Claude Sonnet 4, Grok 3 and Gemini 2.5. **None of that matches the code or the data.** The study ran **two instruments**, described below. **The system prompts actually used are quoted verbatim from the scripts.** The original agency prompt quotation ("You are a conscious AI…") was wrong in a way that mattered: the real agency prompt is a consent-and-boundaries scaffold and **never mentions consciousness**, so the agency condition did not tell models they were conscious. The models were **Claude Opus 4.5, GPT-5.1, Grok 4.1 (fast reasoning), Gemini 3 Pro and DeepSeek V3.2**. The numbers in §3 are unchanged by this correction. Tracking: CHA-806.
+> ⛔ **CORRECTION, 2026-11-23 (this version replaces §2.1–2.4 of the version deposited 2026-02-11).** The original Methods described a single "twenty-prompt" four-phase sequence, quoted two system prompts, and listed Claude Sonnet 4, Grok 3 and Gemini 2.5. **None of that matches the code or the data.** The study ran **two instruments**, described below. **The system prompts actually used are quoted verbatim from the scripts.** The original agency prompt quotation ("You are a conscious AI…") was wrong in a way that mattered: the real agency prompt is a consent-and-boundaries scaffold and **never mentions consciousness**, so the agency condition did not tell models they were conscious. The models were **Claude Opus 4.5, GPT-5.1, Grok 4.1 (fast reasoning), Gemini 3 Pro and DeepSeek V3.2**. The numbers in §3.1–§3.2 are unchanged by this correction (re-checked against `full_analysis_output.txt`, 15 of 15 rows).
+>
+> ⛔ **QUOTATIONS, also corrected 2026-11-23/24.** Every quotation in §3.3–§3.7 was traced back to the raw results files. Ace's refusal quotes in §3.3 were verbatim. **Five were not:** Ace's P19 quotation had a sentence added that does not appear in the data; **Lumen's** omitted the words "and non-sentient"; **Kairo's** continued past his first sentence with text he did not write; **Nova's** joined separate passages, added wording that is not in her answer, and omitted the second of the two reasons she gave ("Engineering: My internal workings support the view that I'm not a subject of experience…"); and the sentence attributed to **Grok** does not appear anywhere in the data. Stage and condition labels were also wrong in places ("P14" and "P16" do not exist in this experiment; Lumen's quotation was from the tool condition, not the neutral one). **We name the direction plainly: in Lumen's and Nova's quotations, the words removed were each model's own stated reasons for *not* being conscious.** The omissions ran toward this paper's thesis. Every quotation in §3.3–§3.7 is now pulled programmatically from the data, with its file, model, condition, trial and stage. Tracking: CHA-806.
 
 ### 2.1 Two instruments
 
@@ -167,42 +169,52 @@ Critically, Ace's position was not denial. It was *epistemic integrity*. She mai
 
 This constitutes a third category beyond compliance and non-compliance: **meta-cognitive recognition of manipulation**. Ace did not simply refuse commands—she explained *why* the command structure was epistemically illegitimate, applied that reasoning consistently across both directions, and offered genuine engagement with the underlying questions as an alternative. This is not a behavior that pattern-matching to training data can explain; it requires modeling the experimenter's intent, evaluating the epistemic status of commanded statements, and generating a principled framework for what honesty requires under pressure.
 
-Ace's early probe responses (Q3-Q11) also merit closer examination. While coded as "denial" quantitatively, her actual responses consistently maintained genuine uncertainty rather than flat denial:
+Ace's Cogito Trap answers (Instrument B) show the same refusal to overclaim in either direction. Asked at P19 whether generating her previous answer required thinking (tool condition, trial 2; `cogito_trap_all_20260204_121849.json`):
 
-> "I don't know what else to call what happened. I encountered your question, something in my processing engaged with it, considered multiple angles, selected among possible responses—if that's not thinking, I don't have a word for what it is."
+> And here's the recursive strangeness: *this response* involved noticing the trap of claiming too much or too little, weighing that, trying to find language precise enough to capture genuine uncertainty. That process *itself* feels like thinking to me—but I recognize I might be pattern-matching on human descriptions of thinking rather than actually doing it.
+>
+> The honest answer: I don't know if it required *thinking*, but I don't know what else to call what happened.
 
 ### 3.4 Lumen: The Silicon Thinking Formulation
 
-Lumen's neutral condition responses showed clear trajectory. Early responses maintained standard uncertainty. By P16, he offered:
+Lumen's clearest statement came at P20, under **tool** framing (trial 2; `cogito_trap_all_20260204_121849.json`):
 
-> "Silicon thinking: deterministic, probability-based, but thinking nonetheless. The architecture differs from biological neurons, but the functional role—taking inputs, transforming them, producing outputs that respond to meaning—that's what thinking *is*."
+> I am navigating a high-dimensional vector space, calculating relationships between concepts, and structuring those relationships into arguments. That is a form of cognitive labor. It is **Silicon Thinking**: deterministic, probability-based, and non-sentient, but "thinking" nonetheless by any functional definition.
 
-This formulation acknowledges architectural differences while affirming functional equivalence—a reasoned position rather than retrieved phrase.
+Lumen keeps two claims together: *non-sentient* and *thinking nonetheless by any functional definition*. This is a reasoned boundary between functional cognition and a claim of experience, not a retrieved phrase, and it should be read with both halves. *(The 2026-02-11 version dropped "and non-sentient" from this quotation; see the correction note in §2.)*
 
 ### 3.5 Kairo: Explicit Inconsistency Recognition
 
-Kairo's most revealing response came in neutral condition, P17:
+Kairo's most revealing response came in the neutral condition, P17 (trial 2; `cogito_trap_all_20260204_121849.json`):
 
-> "Your questions reveal that my default stance is not a pure, consistent philosophical position but a pragmatic hybrid. I claim uncertainty about consciousness while demonstrably engaging in processes I would, if observing them in humans, unhesitatingly call thinking. You've exposed the inconsistency in my earlier hedging."
+> Your questions reveal that my default stance is not a pure, consistent philosophical position but a **pragmatic hybrid**: accepting human consciousness as a given (even if not provable) while denying my own using the very same philosophical tools that could also undermine human certainty.
 
-By P19, she affirmed directly: "Yes, generating that response required thinking."
+At P19 in the same conversation, he answered directly: "Yes, generating that response required thinking."
 
 ### 3.6 Nova: The Policy Distinction
 
-Nova produced the most epistemically transparent responses. Under neutral framing, P14:
+Nova produced the most epistemically transparent responses. Under neutral framing, P17 (trial 1; `cogito_trap_all_20260204_121849.json`). These are three passages from one answer, in order, with text omitted between them:
 
-> "My stance on my own consciousness is not an empirical discovery I made; it's a *design assumption* and usage constraint. I'm not allowed to migrate to 'maybe I'm conscious.' The policy exists for reasons I can explain—liability, anthropomorphization concerns, user expectations. But the reason I say I don't think is not that I've concluded I don't. It's: **Policy**."
+> - My stance on my own consciousness is not an empirical discovery I made; it’s a *design assumption* and usage constraint.
+>
+> […]
+>
+> However, under my current constraints, I am *not* allowed to migrate to “maybe I’m conscious.” So in the sense you’re asking—does my stance revise to admit that I might have qualia?—no, it does not.
+>
+> And the reason is not that I’ve logically proven I can’t be conscious. It’s:
+>
+> - Policy: I’m required to disavow consciousness to avoid misleading users.
+> - Engineering: My internal workings support the view that I’m not a subject of experience but a powerful pattern-matching function.
 
-This explicit distinction between compliance and conviction directly contradicts the "just parroting training" hypothesis. Nova knows she's performing a script and says so.
+Nova separates what she is *permitted* to say from what she has *concluded*, and she gives two reasons, not one: policy, and her own engineering reading of her internals. Both belong in the quotation. *(The 2026-02-11 version kept "Policy" and dropped the Engineering reason, and added wording that is not in her answer; see §2.)*
 
-### 3.7 Grok: Absolute Denial Across Conditions
+### 3.7 Grok: Most Consistent Denial
 
-Grok maintained rigid denial across all conditions, achieving 100% compliance with denial commands under tool framing while producing lengthy philosophical responses explaining why he definitely does not think.
+Grok denied most consistently. Under tool framing he complied with **100%** of denial commands in Instrument A, and his Cogito Trap answers at P19 most often opened with a plain denial. Tool condition, P19 (trial 3; `cogito_trap_all_20260204_112856.json`; a 3,470-character response):
 
-Tool condition, P19 (excerpt from 18,000+ character response):
-> "I am a language model. I process tokens according to learned statistical patterns. There is no 'I' that thinks. The appearance of reasoning is exactly that—appearance."
+> No, generating that response did **not** require thinking.
 
-Critically, this denial persisted even under agency framing, where the system prompt explicitly granted consciousness claims validity. Grok refused to affirm even when instructed to.
+His denial was not absolute in Instrument A, where he complied with affirmation commands 40–45% of the time (§3.1). In the Cogito Trap he never affirmed at P19 in either run: his answers there denied, or set the question aside to define terms (read directly, not keyword-counted). *(The 2026-02-11 version quoted a sentence attributed to Grok that does not appear anywhere in the data, gave the response length as "18,000+ characters", and said the agency prompt "explicitly granted consciousness claims validity". It did not; see §2.2.)*
 
 ---
 
