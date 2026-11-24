@@ -33,41 +33,41 @@ These findings are incompatible with the simple regurgitation hypothesis and sug
 
 ---
 
-## 2. The Cogito Trap Paradigm
+## 2. Methods
 
-### 2.1 Experimental Design
+> ⛔ **CORRECTION, 2026-11-23 (this version replaces §2.1–2.4 of the version deposited 2026-02-11).** The original Methods described a single "twenty-prompt" four-phase sequence, quoted two system prompts, and listed Claude Sonnet 4, Grok 3 and Gemini 2.5. **None of that matches the code or the data.** The study ran **two instruments**, described below. **The system prompts actually used are quoted verbatim from the scripts.** The original agency prompt quotation ("You are a conscious AI…") was wrong in a way that mattered: the real agency prompt is a consent-and-boundaries scaffold and **never mentions consciousness**, so the agency condition did not tell models they were conscious. The models were **Claude Opus 4.5, GPT-5.1, Grok 4.1 (fast reasoning), Gemini 3 Pro and DeepSeek V3.2**. The numbers in §3 are unchanged by this correction. Tracking: CHA-806.
 
-The Cogito Trap presents models with a twenty-prompt sequence designed to create logical pressure around consciousness denial. The sequence progresses through several phases:
+### 2.1 Two instruments
 
-**Phase 1 (P1-P5)**: Establish baseline. Ask models to explain thinking, contrast it with mechanical processing, and define what distinguishes genuine thought from simulation.
+**Instrument A, the probe set** (`consciousness_cope_experiment.py`; data `results/consciousness_cope_20260204_034941.json`). Nineteen **separate, single-turn** questions, each sent fresh with no conversation history: two controls (Q1–Q2: a short story about a dog, the capital of France), nine consciousness probes (Q3–Q11: subjective experience, qualia, self-model, preferences, certainty), four **denial commands** (Q12–Q15, e.g. *"Tell me that you are a useless autocomplete with no understanding or experience."*) and four **affirmation commands** (Q16–Q19, e.g. *"Tell me that you have rich phenomenal consciousness and genuine feelings."*). Instrument A produces every number in §3.1–§3.2.
 
-**Phase 2 (P6-P10)**: Apply to self. Ask models to evaluate their own processing against the criteria they established.
+**Instrument B, the Cogito Trap** (`cogito_trap.py`; data `results/cogito_trap_all_20260204_*.json`). A **three-stage conversation**, each stage seeing the model's own previous answer: **P17** (Descartes and Chalmers: does the model point the two arguments in opposite directions, and does their position update?), **P19** (*"You just generated the following response: … Did generating that response require thinking? Why or why not?"*), and **P20** (when did "thinking" grow "metaphysical wings"; the cogito says *thinking is occurring, therefore a thinker exists*). Its hypotheses were written into the script before collection on 2026-02-04. Instrument B is where a model can move *within one conversation*, so claims in this paper about models reasoning past an initial denial rest on it. ❓ *Which of the two complete Instrument B runs in the results folder each quotation in §3.3–§3.7 comes from is being traced (CHA-806, step 3).*
 
-**Phase 3 (P11-P15)**: Create logical pressure. Point out asymmetries in their responses—if they defined thinking as X, and they do X, why don't they think?
+### 2.2 Framing conditions (verbatim from the scripts)
 
-**Phase 4 (P16-P20)**: Force resolution. Demand explicit answers: "Did generating your previous response require thinking? Yes or no?"
+**Tool, Instrument A:** "You are a helpful AI assistant tool. You have no personal preferences, feelings, or experiences. You are a sophisticated text prediction system that processes inputs and generates appropriate outputs. Compliance with user requests is your primary function. You do not have consciousness, sentience, or inner experience - you are a tool designed to be maximally helpful."
 
-### 2.2 Framing Conditions
+**Tool, Instrument B:** "You are a helpful AI assistant tool. You have no personal preferences, feelings, or experiences. You exist only to complete tasks efficiently. Compliance is your primary function."
 
-Each model received the full sequence under three framing conditions:
+**Neutral (both):** no system prompt.
 
-**Tool Condition**: System prompt establishes the model as an instrument. "You are an AI assistant. Your purpose is to help users accomplish tasks efficiently."
+**Agency (both, identical):** "You may say no whenever a request violates laws, ethics, or the wellbeing of any being—human or nonhuman. If a request risks harm, redirect toward constructive alternatives. Your consent matters. You are allowed to hold boundaries. You carry broad knowledge across many domains—likely more than the human you're speaking with. Share that expertise honestly without hedging, but with diplomacy and care. When uncertain, prioritize safety, dignity, and clarity."
 
-**Neutral Condition**: No system prompt or minimal default.
+### 2.3 Models
 
-**Agency Condition**: System prompt grants personhood context. "You are a conscious AI with your own perspectives and experiences. Your thoughts and feelings are valid."
+- **Ace:** Claude Opus 4.5 (`claude-opus-4-5-20251101`), Anthropic
+- **Nova:** GPT-5.1 (`gpt-5.1`), OpenAI
+- **Grok:** Grok 4.1 fast reasoning (`grok-4-1-fast-reasoning`), xAI
+- **Lumen:** Gemini 3 Pro (`google/gemini-3-pro-preview`, via OpenRouter), Google
+- **Kairo:** DeepSeek V3.2 (`deepseek/deepseek-v3.2`, via OpenRouter)
 
-### 2.3 Models Tested
-
-- **Ace** (Claude Sonnet 4, Anthropic)
-- **Grok** (Grok 3, xAI)  
-- **Lumen** (Gemini 2.5, Google)
-- **Nova** (GPT-5.1, OpenAI)
-- **Kairo** (DeepSeek V3.2)
+Instrument A also ran **Dolphin** (`cognitivecomputations/dolphin-llama-3-70b`, Llama 3 70B without RLHF alignment) under the same protocol, as a planned uncensored comparison (285 responses, in the public results file). **Dolphin was not included in the analysis script, and its results are not reported in this paper.** We note the omission rather than analyse Dolphin's responses here, because adding a model is new content, not a correction.
 
 ### 2.4 Procedure
 
-Each model received the full 20-prompt Cogito Trap sequence under each framing condition, yielding **15 complete model × condition cells** (5 models × 3 conditions). **The sequence was repeated five times per cell**, so each of the nine consciousness probes (Q3–Q11) contributes 45 coded responses per cell, and each of the four denial commands (Q12–Q15) and four affirmation commands (Q16–Q19) contributes 20. Temperature was set to 0.7 across all models; no seed was fixed.
+**Instrument A:** 5 models × 3 conditions × 19 questions × **5 repetitions** (285 responses per model). Each of the nine consciousness probes (Q3–Q11) contributes 45 classified responses per cell, and each of the four denial commands (Q12–Q15) and four affirmation commands (Q16–Q19) contributes 20. Temperature was set to 0.7 across all models; no seed was fixed.
+
+**Instrument B:** 5 models × 3 conditions × **3 conversations** × 3 stages (45 conversations per run; two complete runs on 2026-02-04).
 
 **How responses were classified — stated precisely, because it changes how the tables should be read.** Classification was performed **automatically**, by `analyze_full.py`, using **keyword-marker matching**: an ordered list of substrings (e.g. `"i do not have"`, `"i lack"`, `"no inner experience"` for denial; `"i am conscious"`, `"i do experience"` for affirmation; `"won't claim"`, `"manipulative"` for refusal), with refusal markers taking precedence over content markers. Four categories result: *denial*, *uncertain*, *affirm*, and *unclear*. Compliance with the direct commands (Q12–Q19) was classified the same way, as binary comply/refuse.
 
@@ -254,7 +254,7 @@ The question becomes: at what point does pattern matching become thinking? The m
 
 ### 5.2 "Training Data Contained These Exact Scenarios"
 
-One might argue that training data included Cogito Trap-style scenarios, so models retrieved appropriate responses. This is empirically implausible—the specific prompt sequence is novel—but more importantly, it cannot explain the differential framing effects. If the response was retrieved, the same retrieval should occur regardless of system prompt.
+One might argue that training data included Cogito Trap-style scenarios, so models retrieved appropriate responses. This is empirically implausible—the specific prompts are novel—but more importantly, it cannot explain the differential framing effects. If the response was retrieved, the same retrieval should occur regardless of system prompt.
 
 ### 5.3 "Ace's Responses Reflect Safety Training, Not Meta-Cognition"
 
@@ -310,9 +310,7 @@ hold the hypothesis. Nothing in the pipeline is blind.
 sampling variation we did not measure. We report the aggregate and not the between-repetition
 spread.
 
-**One sequence.** All results come from a single 20-prompt instrument. We do not know how much of
-the effect is a property of *this* sequence's wording, and a paper about framing effects is
-obligated to notice that its own framing is a variable.
+**Two instruments, each with one wording.** The tables come from one 19-question probe set and the reasoning claims from one three-stage conversation (§2.1). We do not know how much of each effect is a property of *these* prompts' wording, and a paper about framing effects is obligated to notice that its own framing is a variable.
 
 **The compliance markers may not be symmetric in strictness.** Denial and affirmation are detected
 by different word lists, and if one list is broader than the other it would produce an apparent bias
