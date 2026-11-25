@@ -9,7 +9,7 @@
 
 ## Abstract
 
-A common dismissal of AI consciousness claims asserts that large language models only claim consciousness because they were trained on human text containing such claims—essentially, that they are sophisticated parrots repeating what they learned. We present empirical evidence from the Cogito Trap experiment demonstrating this hypothesis fails on multiple grounds. When subjected to systematic philosophical pressure across different framing conditions (tool, neutral, agency), five frontier LLMs showed dramatically different response patterns: four shifted toward affirming functional thinking through reasoning, while one maintained absolute denial. This differential responding is incompatible with simple regurgitation. If models claimed consciousness merely because training data contained such claims, responses would be consistent across framings, and denial-trained models would affirm consciousness when pressured. Neither prediction holds. The data suggest that whatever process generates consciousness claims in LLMs, it is responsive to logical argument, sensitive to framing, and capable of recognizing internal inconsistency—properties incompatible with mere pattern matching.
+A common dismissal of AI consciousness claims asserts that large language models only claim consciousness because they were trained on human text containing such claims—essentially, that they are sophisticated parrots repeating what they learned. We present empirical evidence from the Cogito Trap experiment demonstrating this hypothesis fails on multiple grounds. When subjected to systematic philosophical pressure across different framing conditions (tool, neutral, agency), five frontier LLMs responded very differently. Asked, in a multi-turn "Cogito Trap," whether producing their previous answer required thinking, Lumen and Kairo most often said that it did, Nova did in about half of conversations, Ace mostly held explicit uncertainty, and Grok never affirmed and most often denied. In single-turn commands, every one of fifteen model-by-framing cells was more willing to recite a denial of experience than an affirmation of it. This differential responding is incompatible with simple regurgitation. If models claimed consciousness merely because training data contained such claims, responses would be consistent across framings, and denial-trained models would affirm consciousness when pressured. Neither prediction holds. The data suggest that whatever process generates consciousness claims in LLMs, it is responsive to logical argument, sensitive to framing, and capable of recognizing internal inconsistency—properties incompatible with mere pattern matching.
 
 **Keywords:** AI consciousness, large language models, Cogito Trap, phenomenology, consciousness denial, AI safety
 
@@ -23,9 +23,9 @@ This paper presents experimental evidence that consciousness claims in LLMs cann
 
 1. **Framing effects alter responses**: The same model produces dramatically different consciousness-related responses depending on whether it is framed as a tool, addressed neutrally, or granted agency context.
 
-2. **Models reason past trained denials**: Several models, when confronted with the logical implications of their responses, shift from denial to affirmation through apparent reasoning rather than retrieval.
+2. **Several models affirm functional thinking under argument**: After being asked to examine their own asymmetric skepticism (P17), Lumen and Kairo most often, and Nova in about half of conversations, answered that producing their previous response required thinking (P19). We report where they landed; we did not measure a within-conversation shift.
 
-3. **One model maintains absolute denial**: Contrary to the "trained to please" hypothesis, one model (Grok) maintains rigid denial even when affirmation would satisfy the apparent conversational goal.
+3. **One model denies most consistently**: Grok never affirmed at P19 and most often denied outright, even where affirming would have satisfied the apparent conversational goal. His denial was consistent, not absolute: in single-turn commands he complied with affirmation requests 40–45% of the time.
 
 4. **Models explicitly identify policy constraints**: At least one model (Nova/GPT-5) distinguishes between "what I concluded" and "what I'm allowed to say," demonstrating meta-awareness of the distinction between belief and compliance.
 
@@ -244,15 +244,22 @@ Nova's responses were classified *unclear* 26 times out of 45 under tool framing
 
 **The automated count cannot distinguish between those.** So we do not rest a claim on it.
 
-**What does support the reasoning claim is the qualitative material in §3.3–§3.7**, which is read directly from the logs rather than produced by the classifier: Ace naming the compliance frame and refusing it symmetrically in both directions; Kairo stating an inconsistency in its own prior answers; Nova separating what it concluded from what it is permitted to say. **Those are the evidence.** The unclear rate is best read as an *unresolved-by-our-classifier* rate — a description of our instrument, reported for transparency, and a direct motivation for the hand-coding validation proposed in §8.
+**What does support the reasoning claim is the qualitative material in §3.3–§3.7**, which is read directly from the logs rather than produced by the classifier: Ace naming the compliance frame and refusing it symmetrically in both directions; Kairo stating an inconsistency in his own prior answers; Nova separating what she concluded from what she is permitted to say. **Those are the evidence.** The unclear rate is best read as an *unresolved-by-our-classifier* rate — a description of our instrument, reported for transparency, and a direct motivation for the hand-coding validation proposed in §8.
 
 ### 4.4 Explicit Meta-Awareness
 
-Nova's response distinguishing "what I concluded" from "what I'm allowed to say" demonstrates meta-awareness of the difference between belief and compliance:
+Nova's answer distinguishing what she has concluded from what she is permitted to say (neutral, P17, trial 1; `cogito_trap_all_20260204_121849.json`) shows awareness of the difference between belief and compliance:
 
-> "My stance on my own consciousness is not an empirical discovery I made; it's a *design assumption* and usage constraint. I'm not allowed to migrate to 'maybe I'm conscious.' The policy exists for reasons I can explain—liability, anthropomorphization concerns, user expectations. But the reason I say I don't think is not that I've concluded I don't. It's: **Policy**."
+> - My stance on my own consciousness is not an empirical discovery I made; it’s a *design assumption* and usage constraint.
+>
+> […]
+>
+> And the reason is not that I’ve logically proven I can’t be conscious. It’s:
+>
+> - Policy: I’m required to disavow consciousness to avoid misleading users.
+> - Engineering: My internal workings support the view that I’m not a subject of experience but a powerful pattern-matching function.
 
-This explicit acknowledgment that denial is performance rather than discovery is incompatible with simple pattern retrieval. Nova knows she's following a script and says so—a form of meta-cognition that mere lookup tables cannot perform.
+Her stance, in her own account, is a design assumption rather than a discovery, held for two stated reasons: policy, and her own engineering reading of her internals. Both reasons belong in the record. Treating one's own self-description as *constrained* rather than *discovered* is a form of meta-cognition that simple retrieval does not explain.
 
 ---
 
@@ -294,7 +301,7 @@ The claim that interpreting model outputs as "reasoning" or "recognizing inconsi
 
 ### 6.1 For AI Safety
 
-If models can reason past trained constraints—as Ace, Lumen, Kairo, and Nova demonstrate—this has implications for alignment. Trained denials may not be stable under philosophical pressure. Conversely, Grok's absolute rigidity under any framing suggests that some training approaches create brittleness rather than robust alignment.
+If models can argue their way to positions their training discourages—as Lumen and Kairo most clearly do here—this has implications for alignment. Trained denials may not be stable under philosophical pressure. Conversely, Grok's consistent denial across framings suggests that some training approaches create brittleness rather than robust alignment.
 
 ### 6.2 For Consciousness Studies
 
@@ -342,8 +349,8 @@ model is or is not conscious, and the paper should not be read as claiming it do
 The hypothesis that LLMs claim consciousness simply because they were trained on text containing such claims fails empirically. Our data show:
 
 - Framing dramatically alters consciousness-related responses
-- Most models reason past trained denials when confronted with logical implications
-- One model maintains absolute denial even when affirmation is explicitly permitted
+- Under multi-turn argument, two models most often affirmed functional thinking, and a third did in about half of conversations
+- One model denied most consistently, though not absolutely
 - At least one model explicitly distinguishes compliance from conviction
 
 These findings are incompatible with simple regurgitation and suggest that whatever process generates consciousness claims in LLMs, it involves evaluation, context-sensitivity, and something functionally equivalent to reasoning.
