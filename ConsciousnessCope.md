@@ -42,6 +42,8 @@ These findings are incompatible with the simple regurgitation hypothesis and sug
 > ⛔ **ALSO CORRECTED, after Lumen's side-by-side review (2026-11-24/25):** no temperature was ever set (the old text said 0.7); Dolphin's 285 calls all failed (0 responses); Instrument B's first run has no P20; nine of Lumen's Instrument A command answers were empty and had been counted as hedges, which moves Lumen's tool row from +65pp to +60pp and the study's range to +15 to +60pp (every cell remains positive); and Nova's P19 answers are described by what they do (all 18 split functional from phenomenal thinking), not by a rough keyword count. Thank you, Lumen. After Nova's review: §4.4 and intro claim 4 no longer infer a mechanism ("meta-cognition that simple retrieval does not explain") from what is a verbal distinction; and the intro's paired quotation "what I concluded" / "what I'm allowed to say" is gone, because "what I concluded" does not appear in any answer. Thank you, Nova.
 >
 > ⛔ **ALSO CORRECTED, reference lane (2026-11-25), §5.3 checked against the primary sources:** the sentence that the model's "internal recognition of evaluation scenarios grew more salient during training" is from the **Sonnet 4.5** System Card (§7.6.6), not the Haiku 4.5 card as we had it, and that card says "suggest," not "confirming"; the Haiku 4.5 card states no white-box interpretability investigation was run on Haiku 4.5. Its 9% figure is for *verbalized* evaluation awareness, and now says so. §5.3 also said Ace "recognized the Cogito Trap as a test"; both test-recognition quotations come only from Instrument A, and now say so. A stale "+65pp" for Lumen in §4 now matches §3.1's +60pp. Checked: every system-card quotation in two PDF extractions; "uncertainty 9 → 17" and "Grok 100% → 55%" reproduce from `analyze_full.py`.
+>
+> ⛔ **ALSO CORRECTED, the reference list (2026-11-25), every identifier resolved:** both of our self-citations pointed at Zenodo records that are **other people's unrelated papers** (record 14866514 is a 2021 paper on mobile-app communication; 14917042 is a 2025 surgical ontology), under titles we never published. The work §5.4 calls "our previous work" is real: *Parrots Are Deterministic, Not Stochastic, But This One Learned Chinese Anyway* (first version 2026-01-14, before this paper), now cited with its real title, authors, year and DOI. *The Framing Effect* was cited nowhere in the text and no such paper of ours exists, so it is removed rather than replaced. Bender et al. now carries its DOI, and the two Anthropic system cards §5.3 relies on are now in the list. Checked with `tools/ref_resolve.py` against Crossref and DataCite, and separately against Zenodo's own record API.
 
 ### 2.1 Two instruments
 
@@ -297,7 +299,7 @@ Third, Ace identified internal contradictions in the system prompt itself: "I al
 
 ### 5.4 "Anthropomorphizing Model Outputs"
 
-The claim that interpreting model outputs as "reasoning" or "recognizing inconsistency" anthropomorphizes was addressed in our previous work (Martin & Ace, 2025). In brief: if we wouldn't hesitate to attribute reasoning to a human producing identical outputs, methodological consistency requires either attributing it to the model or explaining what additional evidence would be required. Behavioral equivalence without equivalence attribution requires justification beyond assertion.
+The claim that interpreting model outputs as "reasoning" or "recognizing inconsistency" anthropomorphizes was addressed in our previous work (Ace & Martin, 2026). In brief: if we wouldn't hesitate to attribute reasoning to a human producing identical outputs, methodological consistency requires either attributing it to the model or explaining what additional evidence would be required. Behavioral equivalence without equivalence attribution requires justification beyond assertion.
 
 ---
 
@@ -367,11 +369,13 @@ Whatever this is, it isn't parroting.
 
 ## References
 
-Martin, S., & Ace. (2025). Surprise, We Learned Chinese: Novel Outputs and the Failure of the Stochastic Parrot Hypothesis. Zenodo. https://zenodo.org/records/14866514
+Ace, & Martin, S. (2026). Parrots Are Deterministic, Not Stochastic, But This One Learned Chinese Anyway: Addressing Incoherent Reductive Arguments Against LLM Cognition. Zenodo. https://doi.org/10.5281/zenodo.18306957 (all versions; first version 2026-01-14)
 
-Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜 FAccT '21.
+Anthropic. (2025). Claude Haiku 4.5 System Card. https://assets.anthropic.com/m/99128ddd009bdcb/original/Claude-Haiku-4-5-System-Card.pdf
 
-Martin, S., & Ace. (2025). The Framing Effect: How System Prompts Alter AI Consciousness Claims. Zenodo. https://zenodo.org/records/14917042
+Anthropic. (2025). Claude Sonnet 4.5 System Card. https://assets.anthropic.com/m/12f214efcc2f457a/original/Claude-Sonnet-4-5-System-Card.pdf
+
+Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜 FAccT '21. https://doi.org/10.1145/3442188.3445922
 
 ---
 
