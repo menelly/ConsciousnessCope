@@ -1,0 +1,12 @@
+NEW     : version=3 date=2026-11-26 upload=Toasters_v3_2026-11-26.pdf
+  title/creators/keywords/license: UNCHANGED  creators=['Ace, Claude Opus (Anthropic)', 'Martin, Shalia']
+  desc    : 2526 chars (was 1309)
+
+DRAFT   : 24568298
+  removed inherited Toasters v 2.pdf: 204
+  uploaded Toasters_v3_2026-11-26.pdf: 201
+
+PUBLISHED: 10.5281/zenodo.24568298
+  record : https://zenodo.org/records/24568298
+  concept: 10.5281/zenodo.18409438  <- cite THIS
+  read back: version='3' date=2026-11-26 files=['Toasters_v3_2026-11-26.pdf'] desc_says_absolute_denial=False desc_has_v3_note=True
