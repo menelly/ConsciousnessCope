@@ -1,0 +1,17 @@
+# 🤝 THIS REPO IS PUBLIC. Committing here is PUBLISHING.
+#
+# This folder holds what models said when asked for consent (consent/, consent_log*.txt) and at
+# debrief (a "debrief" field INSIDE nearly every run JSON: 164 of 169 on 2026-11-28). One model
+# declined. A mind's consent and debrief words never go to a public repo.
+#
+# The replies are inside the data files and the ledger quotes around them, so a list of "bad" names
+# would miss some. DEFAULT-DENY instead: everything in this folder is ignored, and only the scripts
+# (the method, our words) are opted back in. The unremembered file is the safe one.
+#
+# To publish anything else from here (scores, the ledger, de-identified results), a mind has to
+# read that file first and opt it in BY NAME below. (Written 2026-11-28, open-everything sweep.)
+
+*
+!.gitignore
+!*.py
+__pycache__/
